@@ -16,3 +16,28 @@ test('post creates a new post', async ({ request }) => {
     const body = await response.json();
     expect(body.title).toBe('My test post');
 });
+
+test('put updates a post', async ({ request }) => {
+  const response = await request.put('https://jsonplaceholder.typicode.com/posts/1', {
+    data:{ id: 1, title: 'My updated post', body: 'Hello', userId: 1 },
+  });
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(body.title).toBe('My updated post');
+});
+test ('patch updates a field ', async ({ request }) => {
+  const response = await request.patch('https://jsonplaceholder.typicode.com/posts/1', {
+    data:{ title: 'My patched post' },
+    });
+    expect(response.status()).toBe(200);  
+    const body = await response.json();
+    expect(body.title).toBe('My patched post');
+});  
+
+  test('delete removes a post', async ({ request }) => {
+  const response = await request.delete('https://jsonplaceholder.typicode.com/posts/1');
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  
+});
+
