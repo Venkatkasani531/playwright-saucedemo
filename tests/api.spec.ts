@@ -1,0 +1,18 @@
+import { test, expect } from '@playwright/test';
+
+test( "Get a user returns a 200 status code", async ({ request }) => {
+  const response = await request.get('https://jsonplaceholder.typicode.com/users/1');
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(body.name).toBe('Leanne Graham');      
+
+});
+
+test('post creates a new post', async ({ request }) => {
+  const response = await request.post('https://jsonplaceholder.typicode.com/posts', {
+    data:{ title: 'My test post', body: 'Hello', userId: 1 },
+    });
+    expect(response.status()).toBe(201);
+    const body = await response.json();
+    expect(body.title).toBe('My test post');
+});

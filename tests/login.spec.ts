@@ -42,7 +42,7 @@ test('empty username shows an error', async ({ page }) => {
 test('empty password shows an error', async ({ page }) => {
   // Create the login page helper.
   const loginPage = new LoginPage(page);
-  // Open the login page.
+  // Open the login page.s
   await loginPage.goto();
   // Submit the valid username and an empty password.
   await loginPage.login('standard_user', '');
