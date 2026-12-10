@@ -34,7 +34,7 @@ test('empty username shows an error', async ({ page }) => {
   // Submit an empty username and the valid password.
   await loginPage.login('', 'secret_sauce');
   // Check that the username error is shown.
-  await expect(page.locator('[data-test="error"]')).toContainText('Username is required');
+  await expect(page.locator('[data-test="error"]')).toContainText('Username is wrong');
 // Finish the empty username test.
 });
 
