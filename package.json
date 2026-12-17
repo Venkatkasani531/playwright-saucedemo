@@ -10,7 +10,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Automated UI tests for https://www.saucedemo.com using Playwright and TypeScript.",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/mssql": "^12.3.2",
@@ -18,12 +18,17 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   },
   "dependencies": {
-    "mssql": "^12.8.4",
+    "dotenv": "^18.0.10",
+    "mssql": "^12.8.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "directories": {
+    "test": "tests"
   }
 }
